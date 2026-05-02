@@ -258,7 +258,7 @@
 
     <!-- OPENING -->
     <section id="opening" class="page-section active min-h-screen flex items-center justify-center p-4">
-        <div class="max-w-6xl w-full flex flex-col md:flex-row items-center justify-between gap-10">
+        <div class="max-w-6xl w-full flex flex-col md:flex-row items-center justify-center gap-10">
             
             <!-- Left: Input Area -->
             <div class="max-w-xl w-full text-center space-y-6 z-50">
@@ -487,7 +487,7 @@
                 });
             } else {
                 // Spawn many random cats on sides
-                for (let i = 0; i < 12; i++) {
+                for (let i = 0; i < 20; i++) {
                     const img = document.createElement('img');
                     img.src = generalGifs[i % generalGifs.length];
                     img.className = "cat-gif w-16 md:w-32";
