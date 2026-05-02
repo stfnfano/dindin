@@ -247,7 +247,7 @@
 
     <!-- Sound Effect Click -->
     <audio id="clickSound">
-        <source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg">
+        <source src="https://stfnfano.github.io/dindin/love.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Cat GIFs Containers -->
@@ -258,7 +258,7 @@
 
     <!-- OPENING -->
     <section id="opening" class="page-section active min-h-screen flex items-center justify-center p-4">
-        <div class="max-w-6xl w-full flex flex-col md:flex-row items-center justify-center gap-10">
+        <div class="max-w-6xl w-full flex flex-col md:flex-row items-center justify-center gap-12 lg:gap-24">
             
             <!-- Left: Input Area -->
             <div class="max-w-xl w-full text-center space-y-6 z-50">
@@ -283,7 +283,7 @@
             </div>
 
             <!-- Right: Area for Cats on Opening -->
-            <div id="opening-cats-area" class="hidden md:flex flex-wrap gap-4 justify-center max-w-md pointer-events-none">
+            <div id="opening-cats-area" class="hidden md:grid grid-cols-2 gap-4 lg:gap-8 justify-center items-center max-w-sm lg:max-w-md pointer-events-none">
                 <!-- Kucing akan di-generate via JS agar random posisi di kanan -->
             </div>
         </div>
@@ -333,14 +333,14 @@
                 <div class="washi-tape" style="background: rgba(133, 255, 182, 0.3);"></div>
                 
                 <div class="photo-layout-top">
-                    <div class="photo-card anim-3" style="--r: 4deg;" data-caption="Ketawa Lu">
+                    <div class="photo-card anim-3" style="--r: 4deg;" data-caption="Sok Kecakepan Anj">
                         <img src="https://stfnfano.github.io/dindin/dindin4.png" class="w-32 h-32 md:w-44 md:h-44 object-cover rounded-md">
                     </div>
-                    <div class="photo-card anim-1" style="--r: -6deg;" data-caption="Lucunya Kamu">
-                        <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&q=80&w=300" class="w-32 h-32 md:w-44 md:h-44 object-cover rounded-md">
+                    <div class="photo-card anim-1" style="--r: -6deg;" data-caption="Kyk Stress ? Tp SYG">
+                        <img src="https://stfnfano.github.io/dindin/dindin5.png" class="w-32 h-32 md:w-44 md:h-44 object-cover rounded-md">
                     </div>
-                    <div class="photo-card anim-2" style="--r: 3deg;" data-caption="Gemes Banget">
-                        <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&q=80&w=300" class="w-32 h-32 md:w-44 md:h-44 object-cover rounded-md">
+                    <div class="photo-card anim-2" style="--r: 3deg;" data-caption="Hmmmmm">
+                        <img src="https://stfnfano.github.io/dindin/dindin6.png" class="w-32 h-32 md:w-44 md:h-44 object-cover rounded-md">
                     </div>
                 </div>
 
@@ -371,14 +371,14 @@
                 <div class="washi-tape" style="background: rgba(133, 196, 255, 0.3); width: 120px;"></div>
                 
                 <div class="photo-layout-top">
-                    <div class="photo-card anim-2" style="--r: -2deg;" data-caption="Gak Sabar Ketemu">
-                        <img src="https://images.unsplash.com/photo-1511268534593-7d65300f7d9c?auto=format&fit=crop&q=80&w=400" class="w-32 h-32 md:w-44 md:h-44 object-cover rounded-md">
+                    <div class="photo-card anim-2" style="--r: -2deg;" data-caption="FOTO FAV AKU">
+                        <img src="https://stfnfano.github.io/dindin/dindin7.png" class="w-32 h-32 md:w-44 md:h-44 object-cover rounded-md">
                     </div>
-                    <div class="photo-card anim-3" style="--r: 5deg;" data-caption="Saling Pegang">
-                        <img src="https://images.unsplash.com/photo-1511268011861-691ed210aae8?auto=format&fit=crop&q=80&w=400" class="w-32 h-32 md:w-44 md:h-44 object-cover rounded-md">
+                    <div class="photo-card anim-3" style="--r: 5deg;" data-caption="INI JUGA">
+                        <img src="https://stfnfano.github.io/dindin/dindin8.png" class="w-32 h-32 md:w-44 md:h-44 object-cover rounded-md">
                     </div>
-                    <div class="photo-card anim-1" style="--r: -4deg;" data-caption="Masa Depan">
-                        <img src="https://images.unsplash.com/photo-1513273159397-60309991b960?auto=format&fit=crop&q=80&w=400" class="w-32 h-32 md:w-44 md:h-44 object-cover rounded-md">
+                    <div class="photo-card anim-1" style="--r: -4deg;" data-caption="MUKA PLENGER">
+                        <img src="https://stfnfano.github.io/dindin/dindin9.png" class="w-32 h-32 md:w-44 md:h-44 object-cover rounded-md">
                     </div>
                 </div>
 
@@ -479,23 +479,38 @@
             if (mode === 'opening') {
                 const area = document.getElementById('opening-cats-area');
                 area.innerHTML = '';
-                openingGifs.forEach(url => {
+                // Generate more cats for opening (10 cats) randomized in the right area
+                for (let i = 0; i < 10; i++) {
                     const img = document.createElement('img');
-                    img.src = url;
-                    img.className = "w-24 md:w-40";
+                    img.src = openingGifs[i % openingGifs.length];
+                    img.className = "w-20 md:w-32 lg:w-40 transform hover:scale-110 transition-transform duration-300";
+                    // Add slight random rotation & scaling to avoid perfect stacking
+                    img.style.transform = `rotate(${Math.random() * 30 - 15}deg) scale(${0.8 + Math.random() * 0.4})`;
                     area.appendChild(img);
-                });
+                }
             } else {
-                // Spawn many random cats on sides
-                for (let i = 0; i < 20; i++) {
+                // Spawn more random cats (24 cats) with anti-stacking logic
+                const totalCats = 24;
+                const rows = 6; // divide height into 6 segments
+                for (let i = 0; i < totalCats; i++) {
                     const img = document.createElement('img');
                     img.src = generalGifs[i % generalGifs.length];
-                    img.className = "cat-gif w-16 md:w-32";
+                    img.className = "cat-gif w-16 md:w-28";
                     
                     const side = Math.random() > 0.5 ? 'left' : 'right';
-                    img.style[side] = (Math.random() * 5) + "vw";
-                    img.style.top = (Math.random() * 85) + "vh";
+                    // Spread horizontal: 0-12vw or 88-100vw
+                    img.style[side] = (Math.random() * 10) + "vw";
+                    
+                    // Segmented Vertical spacing to avoid stacking
+                    const segmentHeight = 85 / rows;
+                    const baseTop = (i % rows) * segmentHeight;
+                    img.style.top = (baseTop + Math.random() * segmentHeight) + "vh";
+                    
+                    img.style.zIndex = Math.floor(Math.random() * 10) + 35;
+                    
                     if (side === 'right') img.style.transform = 'scaleX(-1)';
+                    // Add random rotation for unique look
+                    img.style.transform += ` rotate(${Math.random() * 20 - 10}deg)`;
                     
                     gallery.appendChild(img);
                 }
