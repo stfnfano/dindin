@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 20th Birthday, Kesayanganku! 💖</title>
+    <meta name="description" content="Kado spesial ulang tahun ke-20 untuk orang paling istimewa. 5 bulan perjalanan penuh warna dan cinta.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+</head>
+<body>
+
+    <!-- Floating Background Particles (Hearts & Stars) -->
+    <div id="particle-container" aria-hidden="true"></div>
+
+    <!-- Background Audio Element (Smooth MP3) -->
+    <audio id="bgm" loop preload="auto">
+        <source src="audio/happy_birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Music Controller Widget -->
+    <div class="music-widget hidden" id="musicWidget">
+        <button class="music-btn" id="musicToggleBtn" title="Play/Pause Musik" aria-label="Toggle Musik">
+            <span class="music-disc" id="musicDisc">🎵</span>
+        </button>
+        <div class="music-info">
+            <span class="music-title">Happy Birthday Melody 🎶</span>
+            <span class="music-status" id="musicStatus">Memutar musik...</span>
+        </div>
+    </div>
+
+    <!-- ==================== EMOT BERTEBARAN DI SAMPING KIRI & KANAN ==================== -->
+    <div class="side-scatter-stream side-scatter-left" id="sideScatterLeft" aria-hidden="true"></div>
+    <div class="side-scatter-stream side-scatter-right" id="sideScatterRight" aria-hidden="true"></div>
+
+    <!-- ==================== SCREEN 1: ENVELOPE OPENING OVERLAY ==================== -->
+    <section class="envelope-screen" id="envelopeScreen">
+        <div class="envelope-card-wrapper">
+            <div class="washi-tape tape-center-top"></div>
+            
+            <div class="envelope-box" id="envelopeBox">
+                <div class="envelope-flap" id="envelopeFlap"></div>
+                <div class="envelope-pocket"></div>
+                <div class="letter-peek">
+                    <span class="stamp-heart">💌</span>
+                    <p class="letter-peek-text">4 September • For You</p>
+                </div>
+                
+                <div class="wax-seal" id="openBtn">
+                    <span class="seal-icon">🎁</span>
+                    <span class="seal-text">BUKA KADO</span>
+                </div>
+            </div>
+
+            <div class="envelope-caption">
+                <span class="cute-badge">Special Delivery ✨</span>
+                <h2>Ada surat & kado kecil buat Kesayanganku</h2>
+                <p>Klik tombol di atas untuk membuka kejutan spesial ini yaa!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN SCRAPBOOK WEBSITE ==================== -->
+    <main class="main-content hidden" id="mainContent">
+
+        <!-- Top Garland / Bunting Banner -->
+        <div class="bunting-garland" aria-hidden="true">
+            <span class="flag f-pink">★</span>
+            <span class="flag f-blue">H</span>
+            <span class="flag f-pink">B</span>
+            <span class="flag f-blue">D</span>
+            <span class="flag f-pink">2</span>
+            <span class="flag f-blue">0</span>
+            <span class="flag f-pink">★</span>
+        </div>
+
+        <!-- SECTION 1: HERO & INTERACTIVE CAKE -->
+        <section class="scrapbook-section" id="hero">
+            <div class="paper-sheet main-cover-sheet">
+                <span class="scatter-sticker sticker-left-top">🧸</span>
+                <span class="scatter-sticker sticker-right-top">👑</span>
+                <div class="washi-tape tape-top-left"></div>
+                <div class="washi-tape tape-top-right"></div>
+                <div class="pin pin-top-center"></div>
+
+                <div class="section-tag">
+                    <span class="date-badge">🗓️ 4 September • 20th Birthday</span>
+                    <span class="status-badge">Celebrating YOU 💕</span>
+                </div>
+
+                <h1 class="hero-title">Happy 20th Birthday,<br><span class="highlight-name">Kesayanganku! ✨</span></h1>
+                
+                <p class="hero-subtitle">
+                    Selamat memasuki kepala dua, bidadari paling manis di duniaku. Hari ini adalah tentang kamu, senyummu, dan seluruh kebahagiaan yang berhak kamu dapatkan.
+                </p>
+
+                <!-- Interactive Birthday Cake -->
+                <div class="cake-interactive-box">
+                    <div class="cake-container">
+                        <!-- Cake topper 20 -->
+                        <div class="cake-candles">
+                            <div class="candle candle-1">
+                                <div class="flame" id="flame1"></div>
+                                <div class="wick"></div>
+                                <div class="candle-stick">2</div>
+                            </div>
+                            <div class="candle candle-2">
+                                <div class="flame" id="flame2"></div>
+                                <div class="wick"></div>
+                                <div class="candle-stick">0</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cake layers -->
+                        <div class="cake-layer layer-top">
+                            <div class="icing"></div>
+                            <div class="sprinkles"></div>
+                        </div>
+                        <div class="cake-layer layer-bottom">
+                            <div class="ribbon"></div>
+                        </div>
+                        <div class="cake-plate"></div>
+                    </div>
+
+                    <div class="cake-controls">
+                        <button class="cute-button btn-blow" id="blowCandleBtn">
+                            <span class="btn-icon">🎂</span>
+                            <span class="btn-text" id="blowBtnText">Make a Wish & Tiup Lilin!</span>
+                        </button>
+                        <p class="candle-hint" id="candleHint">Klik tombol di atas untuk meniup lilinnya ya sayang ✨</p>
+                    </div>
+
+                    <!-- Birthday Wish popup after blow -->
+                    <div class="wish-reveal-box hidden" id="wishRevealBox">
+                        <div class="wish-badge">✨ Make a Wish Granted ✨</div>
+                        <h3>Harapan tulusku di umur 20-mu:</h3>
+                        <p>"Semoga di umur 20 ini, langkahmu selalu diiringi kemudahan, hatimu senantiasa dipenuhi ketenangan, kuliahmu lancar tanpa beban yang berat, dan senyum manis yang selalu bikin aku jatuh cinta itu nggak pernah hilang dari wajahmu."</p>
+                    </div>
+                </div>
+
+                <div class="doodle-corner bottom-right">🌸</div>
+                <div class="doodle-corner bottom-left">🎀</div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: 5 MONTHS & OUR SPECIAL DYNAMIC -->
+        <section class="scrapbook-section" id="journey">
+            <div class="paper-sheet lined-paper-sheet">
+                <span class="scatter-sticker sticker-left-mid">🍓</span>
+                <span class="scatter-sticker sticker-right-mid">🌷</span>
+                <div class="washi-tape tape-top-center-blue"></div>
+                <div class="paper-clip clip-right"></div>
+
+                <div class="handwritten-header">
+                    <span class="chapter-number">Bab 01</span>
+                    <h2>Perjalanan 5 Bulan Kita</h2>
+                    <p class="subtitle-handwritten">"Walau sering ribut hal random, kita selalu nemu jalan pulang..."</p>
+                </div>
+
+                <div class="story-grid">
+                    <div class="story-card sticker-tilt-left">
+                        <div class="story-icon">🌿</div>
+                        <h4>5 Bulan Penuh Warna</h4>
+                        <p>Nggak kerasa udah 5 bulan kita bareng. Ada tawa, ada obrolan seru tengah malam, ada cerita keseharian kamu yang selalu aku tunggu, dan ada rasa sayang yang makin hari justru makin bertambah luas.</p>
+                    </div>
+
+                    <div class="story-card sticker-tilt-right">
+                        <div class="story-icon">⚡</div>
+                        <h4>Beda Pendapat Hal Random</h4>
+                        <p>Kita emang sering berantem atau beda pendapat gara-gara hal sepele dan random banget. Kadang dua-duanya keras kepala, kadang sama-sama punya cara pandang sendiri yang bikin saling kesel sesaat.</p>
+                    </div>
+
+                    <div class="story-card sticker-span-full">
+                        <div class="story-icon">🤝</div>
+                        <h4>Selalu Ada yang Mengalah & Cari Solusi</h4>
+                        <p>Tapi satu hal yang paling aku banggakan dari kita berdua: <strong>kita nggak pernah biarin ego ngalahin rasa sayang.</strong> Pas lagi panas, pasti ada salah satu dari kita yang rela nurunin gengsi, mengalah, dan bilang maaf duluan. Endingnya? Kita selalu bisa duduk bareng, nyari jalan tengah, dan baikan lagi sambil senyum.</p>
+                        <div class="quote-tag">"Karena buat aku, mempertahankan kamu jauh lebih penting daripada memenangkan perdebatan apa pun."</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: AFIRMASI HATI (PENENANG OVERTHINKING) -->
+        <section class="scrapbook-section" id="affirmations">
+            <div class="paper-sheet pastel-cards-sheet">
+                <span class="scatter-sticker sticker-left-bot">✨</span>
+                <span class="scatter-sticker sticker-right-bot">💖</span>
+                <div class="washi-tape tape-top-left-pink"></div>
+                <div class="washi-tape tape-top-right-blue"></div>
+
+                <div class="center-header">
+                    <span class="sticker-tag">Special Note for Your Heart 💌</span>
+                    <h2>Untuk Kesayanganku yang Suka Overthinking</h2>
+                    <p class="subtitle-text">Tolong klik kartu-kartu di bawah ini setiap kali kamu ngerasa ragu sama dirimu sendiri yaa...</p>
+                </div>
+
+                <div class="affirmation-cards-container">
+                    <!-- Card 1 -->
+                    <div class="flip-card" tabindex="0">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front card-pink">
+                                <span class="card-icon">🥺</span>
+                                <h3>"Aku ngerasa gak cukup buat kamu..."</h3>
+                                <span class="flip-hint">Ketuk untuk buka pesan ↻</span>
+                            </div>
+                            <div class="flip-card-back card-pink-back">
+                                <div class="back-pin">📌</div>
+                                <h4>Dengerin aku ya sayang:</h4>
+                                <p><strong>Kamu lebih dari cukup.</strong> Kamu adalah hadiah terindah yang pernah Tuhan kasih buat hidup aku. Jangan pernah ngerasa kamu kurang, karena di mataku, caramu menyayangi dan hadir di hidupku udah luar biasa sempurna.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="flip-card" tabindex="0">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front card-blue">
+                                <span class="card-icon">🏠</span>
+                                <h3>"Kamu adalah rumah ternyaman"</h3>
+                                <span class="flip-hint">Ketuk untuk buka pesan ↻</span>
+                            </div>
+                            <div class="flip-card-back card-blue-back">
+                                <div class="back-pin">📌</div>
+                                <h4>Tempatku Pulang:</h4>
+                                <p>Dunia luar mungkin sering berisik dan bikin capek. Tapi tiap kali ngobrol sama kamu, denger suaramu, atau liat senyummu, rasanya semua rasa lelah itu langsung hilang. Kamu itu ketenangan buat aku.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="flip-card" tabindex="0">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front card-pink">
+                                <span class="card-icon">✨</span>
+                                <h3>"Gak perlu jadi orang lain"</h3>
+                                <span class="flip-hint">Ketuk untuk buka pesan ↻</span>
+                            </div>
+                            <div class="flip-card-back card-pink-back">
+                                <div class="back-pin">📌</div>
+                                <h4>Jadilah Dirimu Sendiri:</h4>
+                                <p>Aku sayang sama kamu dengan segala apa adanya kamu. Dari lucumu, manjanya kamu, cerewetmu, sampai saat kamu lagi cemberut. Kamu nggak perlu berpura-pura sempurna untuk layak aku cintai setulus ini.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="flip-card" tabindex="0">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front card-blue">
+                                <span class="card-icon">🤍</span>
+                                <h3>"Aku selalu di sini buat kamu"</h3>
+                                <span class="flip-hint">Ketuk untuk buka pesan ↻</span>
+                            </div>
+                            <div class="flip-card-back card-blue-back">
+                                <div class="back-pin">📌</div>
+                                <h4>Janji Kecilku:</h4>
+                                <p>Kapan pun pikiran buruk atau rasa overthinking itu datang lagi, peluk aku atau kasih tau aku ya. Aku nggak akan bosen meyakinkan kamu berkali-kali sampai kamu percaya betapa berharganya kamu.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="affirmation-footer-note">
+                    <p class="heart-pulse-text">❤️ Remember: You are deeply loved, cherished, and forever enough. ❤️</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: LITTLE THINGS I LOVE (TELMI, SMART & WIFE MATERIAL) -->
+        <section class="scrapbook-section" id="personality">
+            <div class="paper-sheet sticky-notes-sheet">
+                <span class="scatter-sticker sticker-left-top">🐰</span>
+                <span class="scatter-sticker sticker-right-top">🎂</span>
+                <div class="pin pin-top-left"></div>
+                <div class="pin pin-top-right"></div>
+
+                <div class="handwritten-header">
+                    <span class="chapter-number">Bab 02</span>
+                    <h2>Hal-Hal yang Bikin Aku Jatuh Cinta</h2>
+                    <p class="subtitle-handwritten">"Perpaduan sifat kamu yang unik dan selalu bikin kagum..."</p>
+                </div>
+
+                <div class="sticky-grid">
+                    <!-- Note 1: Telmi tapi Pinter -->
+                    <div class="sticky-note note-yellow">
+                        <div class="note-tape"></div>
+                        <div class="note-emoji">🧠✨</div>
+                        <h3>Si Pinter yang Kadang Telmi</h3>
+                        <p>Ini gemes banget sumpah! Kadang suka loading lama alias telmi pas diajak ngomong hal sepele, mukanya bengong dulu beberapa detik... tapi giliran mikir hal serius atau ngerjain sesuatu, pinternya langsung keluar. Perpaduan bengong lucu + otaknya yang cerdas ini bener-bener candu buat aku!</p>
+                    </div>
+
+                    <!-- Note 2: Dewasa & Pengertian -->
+                    <div class="sticky-note note-pink">
+                        <div class="note-tape"></div>
+                        <div class="note-emoji">🌱🤍</div>
+                        <h3>Kedewasaan Hatimu</h3>
+                        <p>Di balik tingkah lucumu, kamu punya kedewasaan yang luar biasa. Cara kamu melihat masalah dengan kepala dingin, cara kamu menghargai aku, dan pemikiran bijakmu selalu bikin aku kagum. Kamu selalu bisa jadi tempat bertukar pikiran yang paling nyambung.</p>
+                    </div>
+
+                    <!-- Note 3: Calon Istri Idaman -->
+                    <div class="sticky-note note-blue">
+                        <div class="note-tape"></div>
+                        <div class="note-emoji">💍🕊️</div>
+                        <h3>1000% Wife Material!</h3>
+                        <p>Melihat caramu bersikap, kelembutan tutur katamu, ketulusanmu, dan bagaimana kamu memperlakukan orang-orang di sekitarmu... jujur di dalam hatiku selalu bilang: <em>"Wanita ini adalah sosok yang paling pas dan pantas untuk jadi istri dan pendamping hidupku selamanya."</em> Aku bersyukur banget punya kamu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: POLAROID SCRAPBOOK GALLERY (8 PHOTOS) -->
+        <section class="scrapbook-section" id="gallery">
+            <div class="paper-sheet gallery-sheet">
+                <span class="scatter-sticker sticker-left-mid">🧁</span>
+                <span class="scatter-sticker sticker-right-mid">⭐</span>
+                <div class="washi-tape tape-top-center-pink"></div>
+                
+                <div class="center-header">
+                    <span class="sticker-tag">Moments & Memories 📸</span>
+                    <h2>Galeri Senyum Cantik Kesayanganku</h2>
+                    <p class="subtitle-text">8 potret bidadari manis yang selalu berhasil bikin hariku cerah. Klik fotonya untuk melihat lebih dekat yaa!</p>
+                </div>
+
+                <div class="polaroid-grid">
+                    <!-- Photo 1 -->
+                    <div class="polaroid-card rot-n2" data-src="img/photo-1.jpg" data-caption="Tatapan matamu yang selalu teduh dan bikin hatiku adem 🌸">
+                        <div class="polaroid-pin">📌</div>
+                        <div class="polaroid-img-box">
+                            <img src="img/photo-1.jpg" alt="Foto Kesayanganku 1" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">Mata terindah di duniaku ✨</div>
+                    </div>
+
+                    <!-- Photo 2 -->
+                    <div class="polaroid-card rot-p3" data-src="img/photo-2.jpg" data-caption="Cuma liat matamu aja udah cukup bikin semua rasa capek hilang 💖">
+                        <div class="polaroid-tape"></div>
+                        <div class="polaroid-img-box">
+                            <img src="img/photo-2.jpg" alt="Foto Kesayanganku 2" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">Binar matamu yang manis 🥺</div>
+                    </div>
+
+                    <!-- Photo 3 -->
+                    <div class="polaroid-card rot-n3" data-src="img/photo-3.jpg" data-caption="Kedipan mata dan senyum manis yang bikin aku jatuh cinta berkali-kali 😉🌺">
+                        <div class="polaroid-pin">📌</div>
+                        <div class="polaroid-img-box">
+                            <img src="img/photo-3.jpg" alt="Foto Kesayanganku 3" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">Si manis dengan jepit bunganya 🌺</div>
+                    </div>
+
+                    <!-- Photo 4 -->
+                    <div class="polaroid-card rot-p2" data-src="img/photo-4.jpg" data-caption="Kolase 4 pose gemes nunjuk pipi! Lucunya bener-bener kelewatan batas 🥰">
+                        <div class="polaroid-tape"></div>
+                        <div class="polaroid-img-box">
+                            <img src="img/photo-4.jpg" alt="Foto Kesayanganku 4" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">4 Pose pipi gemes! 🥰</div>
+                    </div>
+
+                    <!-- Photo 5 -->
+                    <div class="polaroid-card rot-n2" data-src="img/photo-5.jpg" data-caption="Pose topang dagu yang anggun banget. Aura calon istri sholehah terpancar nyata! 💍">
+                        <div class="polaroid-pin">📌</div>
+                        <div class="polaroid-img-box">
+                            <img src="img/photo-5.jpg" alt="Foto Kesayanganku 5" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">Anggun & mempesona 🕊️</div>
+                    </div>
+
+                    <!-- Photo 6 -->
+                    <div class="polaroid-card rot-p3" data-src="img/photo-6.jpg" data-caption="Senyum lebar yang paling tulus. Jangan pernah hilangin senyum ini ya sayang 🤍">
+                        <div class="polaroid-tape"></div>
+                        <div class="polaroid-img-box">
+                            <img src="img/photo-6.jpg" alt="Foto Kesayanganku 6" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">Senyum favoritku selamanya ✨</div>
+                    </div>
+
+                    <!-- Photo 7 -->
+                    <div class="polaroid-card rot-n3" data-src="img/photo-7.jpg" data-caption="Dengan kalung bintang bercahaya. Cantik luar biasa, bintang paling terang di hidupku ⭐">
+                        <div class="polaroid-pin">📌</div>
+                        <div class="polaroid-img-box">
+                            <img src="img/photo-7.jpg" alt="Foto Kesayanganku 7" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">Bintang paling terang ⭐</div>
+                    </div>
+
+                    <!-- Photo 8 -->
+                    <div class="polaroid-card rot-p2" data-src="img/photo-8.jpg" data-caption="Pipi merona manis yang selalu bikin aku pengen cubit saking gemesnya! 💕">
+                        <div class="polaroid-tape"></div>
+                        <div class="polaroid-img-box">
+                            <img src="img/photo-8.jpg" alt="Foto Kesayanganku 8" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">Pipi tomat yang lucu 🍅💕</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: SURAT PANJANG & HARAPAN UMUR 20 KULIAH -->
+        <section class="scrapbook-section" id="letter">
+            <div class="paper-sheet letter-sheet">
+                <span class="scatter-sticker sticker-left-bot">🕊️</span>
+                <span class="scatter-sticker sticker-right-bot">💍</span>
+                <div class="washi-tape tape-top-center-blue"></div>
+                <div class="stamp-postmark">4 SEPT 2026 • 20 YEARS</div>
+
+                <div class="letter-inner">
+                    <p class="letter-date">Spesial di hari ulang tahunmu yang ke-20,</p>
+                    <h3 class="letter-salutation">Hai, Kesayanganku...</h3>
+
+                    <div class="letter-body">
+                        <p>
+                            Selamat ulang tahun yang ke-20 ya, bidadariku. Hari ini resmi kamu meninggalkan belasan tahun dan mulai melangkah di usia kepala dua. Ini awal dari babak baru yang pastinya bakal penuh pengalaman berharga.
+                        </p>
+                        <p>
+                            Aku tahu sekarang kamu lagi disibukkan dengan dunia perkuliahan. Kadang tugas numpuk, dosen bikin pusing, atau rutinitas bikin lelah. Tapi aku percaya sama kamu: <em>kamu itu wanita yang kuat, pintar, dan gigih.</em> Pelan-pelan aja ya sayang, jangan dipaksain sampai lupa jaga kesehatan. Nikmati setiap proses belajarmu, karena aku yakin masa depan indah lagi nungguin kamu di depan sana.
+                        </p>
+                        <p>
+                            Terima kasih ya sudah hadir di hidup aku selama 5 bulan ini. Terima kasih untuk setiap tawa, setiap cerita remeh-temeh yang kamu bagikan, dan kedewasaanmu saat kita lagi berbeda pendapat. Terima kasih sudah mau saling mengalah dan tetap memilih untuk genggam tanganku.
+                        </p>
+                        <p>
+                            Di umur 20 ini, harapanku sederhana tapi tulus dari lubuk hati paling dalam: Semoga kamu selalu sehat, dilindungi di setiap langkahmu, dilapangkan rezekimu, dan dilimpahi kebahagiaan yang nggak ada habisnya. Semoga rasa overthinking-mu pelan-pelan berganti jadi rasa percaya diri yang kokoh.
+                        </p>
+                        <p>
+                            Ingat ya sayang, apa pun yang terjadi, kamu selalu punya aku. Tempat di mana kamu bisa jadi dirimu sendiri tanpa takut dihakimi, tempat di mana kamu selalu disambut dengan pelukan hangat.
+                        </p>
+                        <p class="letter-closing">
+                            I love you more than words could ever describe.<br>
+                            Selamat ulang tahun yang ke-20, calon masa depanku! 🤍
+                        </p>
+                    </div>
+
+                    <div class="letter-signature">
+                        <span class="sign-text">Selamanya mencintaimu,</span>
+                        <div class="sign-handwriting">Pacar Kamu ❤️</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="scrapbook-footer">
+            <div class="footer-card">
+                <p class="footer-heart">Made with endless love for Kesayanganku's 20th Birthday 🎂</p>
+                <p class="footer-sub">4 September • 5 Months & Still Counting Forever 💕</p>
+                <button class="back-to-top" id="backToTopBtn" aria-label="Kembali ke atas">⬆️ Kembali ke Atas</button>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ==================== MODAL LIGHTBOX FOTO ==================== -->
+    <div class="photo-modal hidden" id="photoModal" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalCloseBtn" aria-label="Tutup foto">&times;</button>
+            <div class="modal-polaroid">
+                <img id="modalImg" src="" alt="Preview Foto">
+                <p id="modalCaption" class="modal-caption-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas Confetti Library & Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
